@@ -2,10 +2,6 @@
 
 A story-first, spoiler-aware fan guide for exploring Genshin Impact's world in a thoughtful order.
 
-## Project direction
-
-This repository is the clean rebuild of Polaris Guide to Teyvat. The original project is retained separately as a reference. This version keeps the visual language and useful interaction patterns while giving the site a cleaner foundation.
-
 ## Current foundation
 
 - Responsive star-map visual identity
@@ -15,19 +11,27 @@ This repository is the clean rebuild of Polaris Guide to Teyvat. The original pr
 - Browser-local quest completion tracking
 - Progress summary and next-step panel
 - Dedicated entry points for the lore archive, character builds, and Paimon companion
-- PWA-ready manifest and icon
+- Static-site hosting; no build command or server runtime required
+
+## Publish with GitHub Pages
+
+1. Open this repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch **main** and folder **/(root)**, then click **Save**.
+5. Wait for GitHub Pages to finish publishing. The site address will be:
+
+   https://nashi-2203.github.io/teyvat-guide/
+
+Every commit to the root of main will update the published site automatically.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static web server.
-
-## Deployment
-
-The site is static and can be hosted with GitHub Pages or Cloudflare Pages. No build command is required.
+Open index.html in a browser, or serve this folder with any static web server.
 
 ## Content and accuracy
 
-Quest entries are being migrated and reviewed in separate content passes. The initial catalogue is a structural sample, not a claim that the full story route is complete. Check in-game prerequisites and current official information when following the guide.
+Quest entries are currently a small functional sample. The complete researched quest route, lore archive, character build database, and Paimon companion still need their content passes. Treat the sample catalogue as a UI/functionality test, not a complete or authoritative story route. Check in-game prerequisites and current official information when following the guide.
 
 ## Disclaimer
 
