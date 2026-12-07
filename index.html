@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="A story-first companion for exploring Teyvat: quest order, regional journeys, character references, and lore.">
+  <title>Polaris Guide to Teyvat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/polaris-app-icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Polaris Guide home"><span class="brand-mark">✦</span><span>POLARIS <small>GUIDE TO TEYVAT</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#regions">Journey</a><a href="#features">Explore</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-icon">☼</span><span class="theme-label">Light mode</span></button>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow"><span></span> A STORY-FIRST TRAVEL COMPANION</div>
+      <h1>Every story has<br><em>its place in Teyvat.</em></h1>
+      <p class="hero-copy">Follow the Traveler's journey in a thoughtful order. Keep track of quests, discover the stories between the chapters, and explore the world at your own pace.</p>
+      <a class="primary-link" href="#regions">Begin your journey <span>↘</span></a>
+      <div class="hero-note"><span>✧</span> Made for travelers who want the whole story, in context.</div>
+    </section>
+    <section class="status-strip" aria-label="Guide features">
+      <div><strong>01</strong><span>Story order</span></div><div><strong>02</strong><span>Quest guidance</span></div><div><strong>03</strong><span>World lore</span></div><div><strong>04</strong><span>Saved progress</span></div>
+    </section>
+    <section id="regions" class="region-hub">
+      <div class="section-intro"><div class="eyebrow">CHOOSE YOUR DESTINATION</div><h2>The journey begins here.</h2><p>Choose a region to explore its story route, important quests, and recommended order.</p></div>
+      <div id="region-grid" class="region-grid" aria-label="Teyvat regions"></div>
+    </section>
+    <section id="journey" class="journey-section" hidden>
+      <div class="section-heading">
+        <div><button id="back-to-regions" class="back-link" type="button">← All regions</button><div class="eyebrow">THE TRAVELER'S RECORD</div><h2 id="journey-title">Region</h2><p id="journey-description">Follow the recommended story route.</p></div>
+        <div class="progress-card"><div class="progress-top"><span>Your progress</span><strong id="progress-label">0%</strong></div><div class="progress-track"><span id="progress-fill"></span></div><small id="progress-count">0 of 0 quests completed</small></div>
+      </div>
+      <div class="toolbar"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search quests, characters, or story..." autocomplete="off"></label><select id="type-filter" aria-label="Filter quest type"><option value="all">All quest types</option><option>Archon Quest</option><option>Interlude</option><option>Story Quest</option><option>World Quest</option><option>Hidden Quest</option></select></div>
+      <div id="next-gate" class="gate-card"><span class="gate-icon">✧</span><div><small>NEXT STORY STEP</small><h3>Choose your first quest</h3><p>Your next unfinished step will appear here.</p></div></div>
+      <div id="timeline" class="timeline" aria-live="polite"></div><p id="empty-state" class="empty-state" hidden>No matching quests. Try another search or filter.</p>
+      <div class="next-region-wrap"><button id="next-region" class="next-region-button" type="button">Proceed to next region →</button></div>
+    </section>
+    <section id="features" class="feature-section">
+      <div class="section-intro"><div class="eyebrow">MORE TO DISCOVER</div><h2>Your field guide to Teyvat.</h2><p>Beyond the main journey, explore the people, places, and stories that make this world feel alive.</p></div>
+      <div class="feature-hub">
+        <a class="feature-tile" href="builds.html"><span class="feature-tile-icon">⚔</span><span class="feature-tile-copy"><span class="eyebrow">CHARACTER DATABASE</span><strong>Character Build Guide</strong><span>Weapons, artifacts, talents, teams, and farming references.</span></span><span class="feature-tile-arrow">↗</span></a>
+        <a class="feature-tile" href="lore.html"><span class="feature-tile-icon">✦</span><span class="feature-tile-copy"><span class="eyebrow">WORLD ARCHIVE</span><strong>Teyvat Lore Archive</strong><span>Explore the history, civilizations, characters, and mysteries of Teyvat.</span></span><span class="feature-tile-arrow">↗</span></a>
+        <a class="feature-tile companion-tile" href="paimon.html"><span class="feature-tile-icon">☼</span><span class="feature-tile-copy"><span class="eyebrow">YOUR TEYVAT COMPANION</span><strong>Paimon</strong><span>A friendly guide to help you find your way around the archive.</span></span><span class="feature-tile-arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <dialog id="spoiler-dialog" class="spoiler-dialog"><div class="spoiler-dialog-content"><span class="eyebrow">TRAVELER, BE ADVISED</span><h2>The world has many secrets.</h2><p>This archive discusses major story revelations from across Teyvat. Continue only if you are comfortable with full-story spoilers.</p><div class="spoiler-actions"><button id="proceed-lore" class="primary-link" type="button">Proceed to lore →</button><button id="close-spoiler" class="secondary-action" type="button">Go back</button></div></div></dialog>
+  <footer><a class="brand" href="#home"><span class="brand-mark">✦</span><span>POLARIS <small>GUIDE TO TEYVAT</small></span></a><span>May the stars guide your journey.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
