@@ -1,5 +1,6 @@
 "use strict";
 const DEMO_USER="admin",DEMO_PASS="PolarisTest2026!";
+if(sessionStorage.getItem("polaris-site-session")==="active"&&sessionStorage.getItem("polaris-demo-admin")==="yes"){location.replace("admin.html");}
 const form=document.querySelector("#login-form");
 form.addEventListener("submit",e=>{
  e.preventDefault();
