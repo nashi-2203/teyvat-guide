@@ -4,14 +4,25 @@ A story-first, spoiler-aware fan guide for exploring Genshin Impact's world in a
 
 ## Current foundation
 
-- Responsive star-map visual identity
-- Dark and light themes
-- Region destination cards
-- Searchable quest list and quest-type filters
-- Browser-local quest completion tracking
-- Progress summary and next-step panel
-- Dedicated entry points for the lore archive, character builds, and Paimon companion
-- Static-site hosting; no build command or server runtime required
+- Responsive star-map visual identity with dark and light themes
+- Region destination cards, searchable quest list, quest-type filters, and completion tracking
+- Login-first navigation for the current browser test
+- Admin Studio for pages, tabs, tiles, images, content blocks, and JSON backup/import
+- CMS-managed tiles, navigation tabs, and content blocks rendered by the public pages in the same browser
+- Static GitHub Pages deployment; no build command required
+
+## Test login
+
+- Username: `admin`
+- Password: `PolarisTest2026!`
+
+This is a temporary demo gate only. The credentials are visible in the public client-side code and are not secure. Do not reuse this password.
+
+## Important test-mode limitations
+
+GitHub Pages only serves static files. The current login is a browser-side demonstration, not real authentication. Admin changes are stored in the browser's local storage, so they appear on the public pages only in that same browser/profile and do not sync to other visitors or devices. Clearing browser data removes the local CMS content unless it has been exported.
+
+Before a public launch, replace the demo login with server-side authentication and connect the CMS to a backend API and PostgreSQL database. Never put production credentials or database secrets in frontend JavaScript.
 
 ## Publish with GitHub Pages
 
@@ -27,7 +38,7 @@ Every commit to the root of main will update the published site automatically.
 
 ## Run locally
 
-Open index.html in a browser, or serve this folder with any static web server.
+Open `index.html` in a browser, or serve this folder with any static web server. Some browser features work more reliably through a local static server.
 
 ## Content and accuracy
 
