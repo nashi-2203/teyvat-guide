@@ -10,6 +10,8 @@ Natlan:{subtitle:"The Nation of War",description:"A land of blazing valleys, anc
 "Nod-Krai":{subtitle:"The Land Beneath the Moon",description:"A northern frontier of moonlit shores, competing factions, and secrets.",image:"https://images.unsplash.com/photo-1478265409131-1f65c88f965c?auto=format&fit=crop&w=1400&q=85"},
 Snezhnaya:{subtitle:"The Nation of Eternal Winter",description:"A frozen land of steel, snowstorms, and the Fatui's influence.",image:"https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1400&q=85"}
 };
+// Allow the administrator's homepage settings to customize regional tile copy and artwork.
+try{const cms=JSON.parse(localStorage.getItem("polaris-guide-cms-test-v1")||"null");if(cms&&cms.home&&cms.home.regions){Object.entries(cms.home.regions).forEach(([name,custom])=>{if(REGION_INFO[name])REGION_INFO[name]={...REGION_INFO[name],...custom};});}}catch{}
 // Initial catalogue is intentionally small; the complete researched quest library will be migrated in the next content pass.
 const QUESTS=[
 {region:"Mondstadt",chapter:"Prologue · Act I",type:"Archon Quest",title:"The Outlander Who Caught the Wind",desc:"The Traveler arrives in Teyvat, meets Paimon, and begins searching for their missing sibling.",gate:"Complete the opening tutorial and follow the in-game objective."},
