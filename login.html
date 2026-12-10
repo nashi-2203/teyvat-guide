@@ -1,3 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081426"><title>Admin Login · Polaris Guide</title><link rel="stylesheet" href="admin.css"></head>
-<body class="admin-body"><main class="login-wrap"><a class="admin-brand" href="index.html">✦ <span>POLARIS<small>GUIDE TO TEYVAT</small></span></a><section class="login-card"><div class="eyebrow">RESTRICTED AREA · TEST BUILD</div><h1>Welcome back.</h1><p>Sign in to manage the guide's pages, tiles, images, and content.</p><form id="login-form"><label>Username<input id="username" autocomplete="username" required placeholder="Administrator"></label><label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter test password"></label><p id="login-error" class="error" role="alert"></p><button class="primary" type="submit">Sign in <span>→</span></button></form><div class="demo-note"><strong>Temporary test access</strong><br>Username: <code>admin</code><br>Password: <code>PolarisTest2026!</code><br><small>Public demo credentials. Do not reuse this password.</small></div></section><div class="back-home">Sign in to continue to the guide.</div></main><script src="login.js"></script></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081426"><title>Sign in · Polaris Guide</title><link rel="stylesheet" href="admin.css"></head>
+<body class="admin-body"><main class="login-wrap">
+<a class="admin-brand" href="index.html">✦ <span>POLARIS<small>GUIDE TO TEYVAT</small></span></a>
+<section class="login-card">
+<div class="eyebrow">WELCOME, TRAVELER</div><h1>Sign in.</h1>
+<p>Sign in to continue to the Polaris Guide. Your account determines which features are available.</p>
+<form id="login-form">
+<label>Username<input id="username" autocomplete="username" required placeholder="Enter your username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+<p id="login-error" class="error" role="alert" aria-live="polite"></p>
+<button class="primary" type="submit">Continue <span>→</span></button>
+</form>
+<div class="demo-note"><strong>Temporary test accounts</strong><br>Administrator: <code>admin</code> / <code>PolarisTest2026!</code><br>Regular user: <code>traveler</code> / <code>Traveler2026!</code><br><small>These demo credentials are public and are not secure. Replace them with server-side accounts before launch.</small></div>
+</section><div class="back-home">One guide. Different access levels.</div>
+</main><script src="login.js"></script></body></html>
