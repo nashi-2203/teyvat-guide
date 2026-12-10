@@ -20,7 +20,7 @@ This is a temporary demo gate only. The credentials are visible in the public cl
 
 ## Important test-mode limitations
 
-GitHub Pages only serves static files. The current login is a browser-side demonstration, not real authentication. Admin changes are stored in the browser's local storage, so they appear on the public pages only in that same browser/profile and do not sync to other visitors or devices. Clearing browser data removes the local CMS content unless it has been exported.
+GitHub Pages only serves static files. The current login is a browser-side demonstration with separate administrator and regular-user demo roles, not real authentication. The regular-user account cannot open Admin Studio; the administrator account can. Admin changes are stored in the browser's local storage, so they appear on the public pages only in that same browser/profile and do not sync to other visitors or devices. Clearing browser data removes the local CMS content unless it has been exported.
 
 Before a public launch, replace the demo login with server-side authentication and connect the CMS to a backend API and PostgreSQL database. Never put production credentials or database secrets in frontend JavaScript.
 
