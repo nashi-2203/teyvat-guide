@@ -25,7 +25,8 @@ const QUESTS=[
 {region:"Nod-Krai",chapter:"Song of the Welkin Moon",type:"Archon Quest",title:"The Journey Home",desc:"The Traveler's route turns north toward Nod-Krai and the next major chapter of the journey.",gate:"Complete the preceding Natlan story and meet the in-game requirements."}
 ];
 const $=s=>document.querySelector(s),STORE="polaris-teyvat-progress-v2",THEME="polaris-teyvat-theme";
-let selectedRegion=null,completed=new Set(JSON.parse(localStorage.getItem(STORE)||"[]"));
+let selectedRegion=null,completed=new Set();
+try{completed=new Set(JSON.parse(localStorage.getItem(STORE)||"[]"));}catch{completed=new Set();}
 function applyTheme(theme){const light=theme==="light";document.documentElement.dataset.theme=light?"light":"dark";const b=$("#theme-toggle");b.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");b.querySelector(".theme-icon").textContent=light?"☾":"☼";b.querySelector(".theme-label").textContent=light?"Dark mode":"Light mode";document.querySelector('meta[name="theme-color"]').content=light?"#dce3ec":"#081426";}
 applyTheme(localStorage.getItem(THEME)||"dark");
 $("#theme-toggle").addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";localStorage.setItem(THEME,next);applyTheme(next);});
