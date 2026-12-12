@@ -47,3 +47,12 @@ Quest entries are currently a small functional sample. The complete researched q
 ## Disclaimer
 
 Polaris Guide to Teyvat is an unofficial, fan-made project and is not affiliated with or endorsed by HoYoverse.
+
+
+## Site-wide visual editor (development mode)
+
+Administrators can open the homepage visual editor from Admin Studio → Homepage. CMS pages can be opened from Admin Studio → Pages & tabs → Open, or from Tiles → Open. Append `?cmsEditor=1` to a supported page URL to enter the administrator-only visual editing view.
+
+The visual editor supports editing page details, CMS content sections, nested tiles, and content within tile/page containers. The editor preserves its mode when following supported internal tile links. Built-in Lore, Builds, and Paimon pages also expose editable page copy and CMS-managed content sections.
+
+**Current development limitation:** all CMS changes are stored in the current browser's `localStorage`. They are not shared with other accounts, browsers, or visitors. Some original homepage journey/quest data and static interface behavior are still code-defined rather than fully CMS-managed. This is not production authentication or a shared publishing system; a backend and database are required before public multi-user editing.
