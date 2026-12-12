@@ -42,6 +42,11 @@
   if(path==="admin.html"){
    const next=location.pathname+location.search+location.hash;
    location.replace("/guide/login.html?next="+encodeURIComponent(next));
+   return;
+  }
+  if(path!=="login.html"){
+   const nav=document.querySelector(".topbar nav");
+   if(nav&&!nav.querySelector("#site-login-link")){const a=document.createElement("a");a.id="site-login-link";a.href="login.html";a.textContent="Sign in";nav.insertBefore(a,nav.querySelector("#theme-toggle"));}
   }
   return;
  }
