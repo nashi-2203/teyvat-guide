@@ -6,7 +6,7 @@
   if(!file||!file.type.startsWith("image/"))throw new Error("Choose a valid image file.");
   if(file.size>12*1024*1024)throw new Error("Please use an image smaller than 12 MB.");
   const form=new FormData();form.append("file",file);
-  const response=await fetch("/api/admin/upload",{method:"POST",body:form,credentials:"same-origin"});
+  const response=await fetch("/guide/api/admin/upload",{method:"POST",body:form,credentials:"same-origin"});
   const result=await response.json();if(!response.ok)throw new Error(result.detail||"Image upload failed.");
   return result.url;
  }
