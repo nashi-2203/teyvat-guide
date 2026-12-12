@@ -164,6 +164,31 @@ def startup() -> None:
     init_db()
 
 
+class SiteDataInput(BaseModel):
+    value: dict[str, Any]
+
+
+@app.get("/api/site-data")
+def get_site_data() -> dict[str, Any]:
+    with db() as conn:
+        row = conn.execute("SELECT value FROM settings WHERE key='site_cms'").fetchone()
+    return {"value": json.loads(row["value"]) if row else None}
+
+
+@app.put("/api/site-data")
+def put_site_data(data: SiteDataInput, _: dict[str, Any] = Depends(admin_user)) -> dict[str, Any]:
+    encoded = json.dumps(data.value, ensure_ascii=False, separators=(",", ":"))
+    if len(encoded.encode("utf-8")) > 8 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Site content exceeds the 8 MB limit.")
+    with db() as conn:
+        conn.execute(
+            "INSERT INTO settings(key,value,updated_at) VALUES('site_cms',?,?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+            (encoded, int(time.time()))
+        )
+    return {"saved": True, "bytes": len(encoded.encode("utf-8"))}
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     with db() as conn:
