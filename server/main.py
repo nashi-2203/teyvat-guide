@@ -202,7 +202,7 @@ def put_site_data(data: SiteDataInput, _: dict[str, Any] = Depends(admin_user)) 
 def get_progress(user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
     with db() as conn:
         row = conn.execute("SELECT completed_json FROM user_progress WHERE user_id=?", (user["id"],)).fetchone()
-    return {"completed": json.loads(row["completed_json"]) if row else []}
+    return {"completed": json.loads(row["completed_json"]) if row else [], "initialized": row is not None}
 
 
 @app.put("/api/progress")
