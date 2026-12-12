@@ -3,7 +3,7 @@
  const KEY="polaris-guide-cms-test-v1";let data=null;try{data=JSON.parse(localStorage.getItem(KEY)||"null");}catch{}
  if(!data||!Array.isArray(data.blocks)||!Array.isArray(data.tiles))return;
  const file=location.pathname.split("/").pop(),pageId=file==="lore.html"?"lore":file==="builds.html"?"builds":file==="paimon.html"?"paimon":null;
- if(!pageId)return;const main=document.querySelector("main");if(!main)return;
+ if(!pageId)return;const nav=document.querySelector(".topbar nav");if(nav&&Array.isArray(data.pages)){data.pages.filter(p=>p.visible!==false&&p.type==="tab"&&!["home","journey"].includes(p.id)).forEach(p=>{if(nav.querySelector('[data-cms-page="'+CSS.escape(p.id)+'"]'))return;const a=document.createElement("a");a.dataset.cmsPage=p.id;a.href="page.html?id="+encodeURIComponent(p.id);a.textContent=p.name;nav.insertBefore(a,nav.querySelector("#theme-toggle"));});}const main=document.querySelector("main");if(!main)return;
  const blocks=data.blocks.filter(b=>b.page===pageId),tiles=data.tiles.filter(t=>t.destination===pageId&&t.visible!==false);if(!blocks.length&&!tiles.length)return;
  function tileLink(t){if(t.kind==="url"&&/^https?:\/\//i.test(t.destination))return t.destination;if(t.kind==="page")return ({lore:"lore.html",builds:"builds.html",paimon:"paimon.html"}[t.destination]||("page.html?id="+encodeURIComponent(t.destination)));if(t.kind==="tiles")return "page.html?collection="+encodeURIComponent(t.id);return "page.html?tile="+encodeURIComponent(t.id);}
  const section=document.createElement("section");section.style.cssText="padding:0 0 80px";
