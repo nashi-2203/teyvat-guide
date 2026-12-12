@@ -15,14 +15,20 @@ The application stores its database and uploaded images under the data directory
 Run these commands from the repository directory. Replace the example values with your own strong secrets.
 
 ```bash
-mkdir -p data
+sudo mkdir -p "/media/RAID 1/AppData/PolarisGuide"
+sudo chown -R northstar:samba "/media/RAID 1/AppData/PolarisGuide"
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r server/requirements.txt
-export POLARIS_DATA_DIR="/media/RAID 1/AppData/PolarisGuide/data"
-export POLARIS_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
-python server/main.py create-admin --username YOUR_ADMIN_USERNAME --password 'YOUR_LONG_UNIQUE_PASSWORD'
+mkdir -p "/media/RAID 1/AppData/PolarisGuide/data"
+umask 077
+cat > .env <<EOF
+POLARIS_DATA_DIR="/media/RAID 1/AppData/PolarisGuide/data"
+POLARIS_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+EOF
+set -a; . ./.env; set +a
+python server/main.py create-admin --username YOUR_ADMIN_USERNAME
 ```
 
 Save the generated `POLARIS_SECRET_KEY` securely. It must remain the same across restarts or existing sessions will be invalidated. Do not commit it to GitHub.
@@ -30,8 +36,7 @@ Save the generated `POLARIS_SECRET_KEY` securely. It must remain the same across
 Start the service:
 
 ```bash
-export POLARIS_DATA_DIR="/media/RAID 1/AppData/PolarisGuide/data"
-export POLARIS_SECRET_KEY="PASTE_THE_SAVED_SECRET_HERE"
+set -a; . ./.env; set +a
 . .venv/bin/activate
 uvicorn server.main:app --host 0.0.0.0 --port 8001
 ```
