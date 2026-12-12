@@ -8,6 +8,23 @@ data.home={...JSON.parse(JSON.stringify(seed.home)),...(data.home||{}),worldTile
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}function id(){return "item-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);}
 function view(name){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+name));document.querySelectorAll(".side-link[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===name));$("#view-title").textContent=({overview:"Overview",home:"Homepage",pages:"Pages & tabs",tiles:"Tiles",content:"Content blocks",backup:"Backup & preview"})[name];}
+const SIDEBAR_KEY="polaris-admin-sidebar-collapsed-v1";
+const sidebarToggle=$("#sidebar-toggle");
+function setSidebarCollapsed(collapsed){
+  document.body.classList.toggle("sidebar-collapsed",collapsed);
+  if(sidebarToggle){
+    sidebarToggle.textContent=collapsed?"›":"‹";
+    sidebarToggle.setAttribute("aria-expanded",String(!collapsed));
+    sidebarToggle.setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");
+    sidebarToggle.title=collapsed?"Expand sidebar":"Collapse sidebar";
+  }
+  try{localStorage.setItem(SIDEBAR_KEY,collapsed?"1":"0");}catch{}
+}
+let sidebarCollapsed=false;
+try{sidebarCollapsed=localStorage.getItem(SIDEBAR_KEY)==="1";}catch{}
+setSidebarCollapsed(sidebarCollapsed);
+sidebarToggle?.addEventListener("click",()=>setSidebarCollapsed(!document.body.classList.contains("sidebar-collapsed")));
+
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>view(b.dataset.view)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>view(b.dataset.go)));
 $("#reload-home-preview")?.addEventListener("click",()=>$("#home-visual-preview")?.contentWindow?.location.reload());
 $("#logout").addEventListener("click",()=>{sessionStorage.removeItem("polaris-demo-admin");sessionStorage.removeItem("polaris-site-session");location.replace("login.html");});
