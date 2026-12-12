@@ -2,6 +2,18 @@
 (()=>{
  const params=new URLSearchParams(location.search);if(params.get("cmsEditor")!=="1")return;
  if(sessionStorage.getItem("polaris-site-session")!=="active"||sessionStorage.getItem("polaris-user-role")!=="admin")return;
+ // Keep visual editing enabled while navigating between pages inside the site.
+ document.addEventListener("click",event=>{
+   const link=event.target.closest("a[href]");
+   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const raw=link.getAttribute("href")||"";
+   if(!raw||raw.startsWith("#")||/^(mailto:|tel:|javascript:)/i.test(raw))return;
+   let target;try{target=new URL(raw,location.href)}catch{return}
+   if(target.origin!==location.origin||target.pathname.endsWith("admin.html")||target.pathname.endsWith("login.html"))return;
+   target.searchParams.set("cmsEditor","1");
+   link.href=target.pathname+target.search+target.hash;
+ },true);
+
  const KEY="polaris-guide-cms-test-v1",read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch{return{pages:[],tiles:[],blocks:[]}}},write=d=>{d.pages=Array.isArray(d.pages)?d.pages:[];d.tiles=Array.isArray(d.tiles)?d.tiles:[];d.blocks=Array.isArray(d.blocks)?d.blocks:[];localStorage.setItem(KEY,JSON.stringify(d));};
  const d=read();d.pages=Array.isArray(d.pages)?d.pages:[];d.tiles=Array.isArray(d.tiles)?d.tiles:[];d.blocks=Array.isArray(d.blocks)?d.blocks:[];const file=location.pathname.split("/").pop(),q=new URLSearchParams(location.search),pid=q.get("id")||({"lore.html":"lore","builds.html":"builds","paimon.html":"paimon"}[file]),tid=q.get("tile"),cid=q.get("collection");
  const page=d.pages.find(x=>x.id===pid),tile=d.tiles.find(x=>x.id===tid),collection=d.tiles.find(x=>x.id===cid),container=page?.id||tile?.id||collection?.id||pid||document.body.dataset.cmsContainerId||"";
