@@ -27,6 +27,7 @@ let QUESTS=[
 {region:"Nod-Krai",chapter:"Song of the Welkin Moon",type:"Archon Quest",title:"The Journey Home",desc:"The Traveler's route turns north toward Nod-Krai and the next major chapter of the journey.",gate:"Complete the preceding Natlan story and meet the in-game requirements."}
 ];
 try{const saved=JSON.parse(localStorage.getItem("polaris-guide-cms-test-v1")||"{}");Object.entries(saved.home?.regions||{}).forEach(([region,settings])=>{if(Array.isArray(settings.quests))QUESTS=QUESTS.filter(q=>q.region!==region).concat(settings.quests.map(q=>({...q,region})));});}catch{}
+window.POLARIS_QUESTS=QUESTS;
 const $=s=>document.querySelector(s),STORE="polaris-teyvat-progress-v2",THEME="polaris-teyvat-theme";
 let selectedRegion=null,completed=new Set();
 try{completed=new Set(JSON.parse(localStorage.getItem(STORE)||"[]"));}catch{completed=new Set();}
