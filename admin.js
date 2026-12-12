@@ -42,4 +42,5 @@ $("#save-home").addEventListener("click",()=>{try{document.querySelectorAll("#ho
 $("#reset-home").addEventListener("click",()=>{if(confirm("Restore all homepage text and regional tile details to their defaults?")){data.home=JSON.parse(JSON.stringify(seed.home));save();$("#home-save-status").textContent="Homepage defaults restored."; }});
 
 if(!localStorage.getItem(KEY))localStorage.setItem(KEY,JSON.stringify(data));
+window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{const next=JSON.parse(e.newValue);if(Array.isArray(next.pages)&&Array.isArray(next.tiles)&&Array.isArray(next.blocks)){data=next;render();}}catch{}}});
 render();
