@@ -1,20 +1,54 @@
 "use strict";
 (()=>{
  const path=location.pathname.split("/").pop()||"index.html";
- const role=sessionStorage.getItem("polaris-user-role");
- const signedIn=sessionStorage.getItem("polaris-site-session")==="active";
- if(path==="login.html")return;
- if(!signedIn){const next=location.pathname+location.search+location.hash;location.replace("login.html?next="+encodeURIComponent(next));return;}
- if(path==="admin.html"&&role!=="admin"){location.replace("index.html");return;}
+ const KEY="polaris-guide-cms-test-v1";
+ const nativeGet=Storage.prototype.getItem,nativeSet=Storage.prototype.setItem;
+ let cached,loaded=false;
+ function loadSiteData(){
+  if(loaded)return cached;
+  loaded=true;
+  try{
+   const xhr=new XMLHttpRequest();xhr.open("GET","/api/site-data",false);xhr.send();
+   if(xhr.status===200){const value=JSON.parse(xhr.responseText).value;if(value){cached=JSON.stringify(value);return cached;}}
+  }catch{}
+  cached=nativeGet.call(localStorage,KEY);
+  return cached;
+ }
+ Storage.prototype.getItem=function(key){if(this===localStorage&&key===KEY)return loadSiteData();return nativeGet.call(this,key);};
+ Storage.prototype.setItem=function(key,value){
+  nativeSet.call(this,key,value);
+  if(this!==localStorage||key!==KEY)return;
+  cached=String(value);loaded=true;
+  try{
+   const xhr=new XMLHttpRequest();xhr.open("PUT","/api/site-data",false);
+   xhr.setRequestHeader("Content-Type","application/json");xhr.send(JSON.stringify({value:JSON.parse(cached)}));
+   if(xhr.status<200||xhr.status>=300)console.error("Polaris CMS save failed:",xhr.status,xhr.responseText);
+  }catch(error){console.error("Polaris CMS save failed:",error);}
+ };
+ const xhr=new XMLHttpRequest();
+ try{xhr.open("GET","/api/auth/me",false);xhr.send();}catch{}
+ const user=xhr.status===200?(()=>{try{return JSON.parse(xhr.responseText).user}catch{return null}})():null;
+ if(!user){
+  if(path!=="login.html"){const next=location.pathname+location.search+location.hash;location.replace("login.html?next="+encodeURIComponent(next));}
+  return;
+ }
+ sessionStorage.setItem("polaris-site-session","active");
+ sessionStorage.setItem("polaris-user-role",user.role);
+ sessionStorage.setItem("polaris-username",user.username);
+ if(path==="admin.html"&&user.role!=="admin"){location.replace("index.html");return;}
+ // If this server has no CMS data yet, migrate this administrator browser's existing draft once.
+ if(user.role==="admin"){
+  try{
+   const xhr2=new XMLHttpRequest();xhr2.open("GET","/api/site-data",false);xhr2.send();
+   if(xhr2.status===200&&JSON.parse(xhr2.responseText).value===null){
+    const legacy=nativeGet.call(localStorage,KEY);
+    if(legacy){const save=new XMLHttpRequest();save.open("PUT","/api/site-data",false);save.setRequestHeader("Content-Type","application/json");save.send(JSON.stringify({value:JSON.parse(legacy)}));cached=legacy;loaded=true;}
+   }
+  }catch(error){console.error("Could not migrate local CMS draft:",error);}
+ }
  const nav=document.querySelector(".topbar nav");
  if(nav){
-  if(role==="admin"&&!nav.querySelector("#site-admin-link")){
-   const a=document.createElement("a");a.id="site-admin-link";a.href="admin.html";a.textContent="Admin Studio";nav.append(a);
-  }
-  if(!nav.querySelector("#site-logout")){
-   const b=document.createElement("button");b.id="site-logout";b.type="button";b.className="theme-toggle";b.textContent="Log out";
-   b.style.cssText="font-size:11px;width:auto;padding:8px 12px;border-radius:999px";
-   b.addEventListener("click",()=>{sessionStorage.clear();location.replace("login.html");});nav.append(b);
-  }
+  if(user.role==="admin"&&!nav.querySelector("#site-admin-link")){const a=document.createElement("a");a.id="site-admin-link";a.href="admin.html";a.textContent="Admin Studio";nav.append(a);}
+  if(!nav.querySelector("#site-logout")){const b=document.createElement("button");b.id="site-logout";b.type="button";b.className="theme-toggle";b.textContent="Log out";b.style.cssText="font-size:11px;width:auto;padding:8px 12px;border-radius:999px";b.addEventListener("click",async()=>{await fetch("/api/auth/logout",{method:"POST"});sessionStorage.clear();location.replace("login.html");});nav.append(b);}
  }
 })();
