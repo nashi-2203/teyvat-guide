@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081426"><title>Sign in · Polaris Guide</title><link rel="stylesheet" href="admin.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081426"><title>Account · Polaris Guide</title><link rel="stylesheet" href="admin.css"></head>
 <body class="admin-body"><main class="login-wrap">
 <a class="admin-brand" href="index.html">✦ <span>POLARIS<small>GUIDE TO TEYVAT</small></span></a>
 <section class="login-card">
-<div class="eyebrow">WELCOME, TRAVELER</div><h1>Sign in.</h1>
-<p>Sign in to continue to the Polaris Guide. Your account determines which features are available.</p>
+<div class="eyebrow">WELCOME, TRAVELER</div><h1 id="account-title">Sign in.</h1>
+<p id="account-description">Sign in to continue to the Polaris Guide.</p>
 <form id="login-form">
-<label>Username<input id="username" autocomplete="username" required placeholder="Enter your username"></label>
-<label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+<label>Username<input id="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="Enter your username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required minlength="1" maxlength="200" placeholder="Enter your password"></label>
 <p id="login-error" class="error" role="alert" aria-live="polite"></p>
-<button class="primary" type="submit">Continue <span>→</span></button>
+<button class="primary" type="submit" id="account-submit">Continue <span>→</span></button>
 </form>
-<div class="demo-note"><strong>Temporary test accounts</strong><br>Administrator: <code>admin</code> / <code>PolarisTest2026!</code><br>Regular user: <code>traveler</code> / <code>Traveler2026!</code><br><small>These demo credentials are public and are not secure. Replace them with server-side accounts before launch.</small></div>
-</section><div class="back-home">One guide. Different access levels.</div>
+<p class="account-switch"><span id="switch-prompt">New to Polaris Guide?</span> <button type="button" id="switch-mode">Create an account</button></p>
+</section>
 </main><script src="login.js"></script></body></html>
