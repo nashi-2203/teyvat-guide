@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import getpass
 import hmac
 import json
 import mimetypes
@@ -336,6 +337,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["create-admin"])
     parser.add_argument("--username", required=True)
-    parser.add_argument("--password", required=True)
+    parser.add_argument("--password", help="Optional; if omitted, prompt securely.")
     args = parser.parse_args()
-    create_admin(args.username, args.password)
+    password = args.password or getpass.getpass("New admin password (14+ characters): ")
+    if not args.password:
+        confirm = getpass.getpass("Confirm admin password: ")
+        if password != confirm:
+            raise SystemExit("Passwords do not match.")
+    create_admin(args.username, password)
