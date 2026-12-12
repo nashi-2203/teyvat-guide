@@ -73,6 +73,11 @@ def init_db() -> None:
             value TEXT NOT NULL,
             updated_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS user_progress (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            completed_json TEXT NOT NULL DEFAULT '[]',
+            updated_at INTEGER NOT NULL
+        );
         """)
     if not SECRET:
         raise RuntimeError("Set POLARIS_SECRET_KEY before starting Polaris Guide.")
@@ -168,6 +173,10 @@ class SiteDataInput(BaseModel):
     value: dict[str, Any]
 
 
+class ProgressInput(BaseModel):
+    completed: list[str] = Field(default_factory=list, max_length=5000)
+
+
 @app.get("/api/site-data")
 def get_site_data() -> dict[str, Any]:
     with db() as conn:
@@ -187,6 +196,26 @@ def put_site_data(data: SiteDataInput, _: dict[str, Any] = Depends(admin_user)) 
             (encoded, int(time.time()))
         )
     return {"saved": True, "bytes": len(encoded.encode("utf-8"))}
+
+
+@app.get("/api/progress")
+def get_progress(user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
+    with db() as conn:
+        row = conn.execute("SELECT completed_json FROM user_progress WHERE user_id=?", (user["id"],)).fetchone()
+    return {"completed": json.loads(row["completed_json"]) if row else []}
+
+
+@app.put("/api/progress")
+def put_progress(data: ProgressInput, user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
+    completed = list(dict.fromkeys(item[:300] for item in data.completed if isinstance(item, str) and item.strip()))
+    encoded = json.dumps(completed, ensure_ascii=False, separators=(",", ":"))
+    with db() as conn:
+        conn.execute(
+            "INSERT INTO user_progress(user_id,completed_json,updated_at) VALUES(?,?,?) "
+            "ON CONFLICT(user_id) DO UPDATE SET completed_json=excluded.completed_json, updated_at=excluded.updated_at",
+            (user["id"], encoded, int(time.time()))
+        )
+    return {"saved": True, "count": len(completed)}
 
 
 @app.get("/api/health")
