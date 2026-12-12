@@ -21,10 +21,10 @@
   const credentials={username:username.value.trim(),password:password.value};
   try{
    if(creating){
-    const registration=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(credentials)});
+    const registration=await fetch("/guide/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(credentials)});
     const registered=await registration.json();if(!registration.ok)throw new Error(registered.detail||"Unable to create account.");
    }
-   const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(credentials)});
+   const response=await fetch("/guide/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(credentials)});
    const result=await response.json();if(!response.ok)throw new Error(result.detail||"Unable to sign in.");
    sessionStorage.setItem("polaris-site-session","active");sessionStorage.setItem("polaris-user-role",result.user.role);sessionStorage.setItem("polaris-username",result.user.username);
    let target=result.user.role==="admin"?"admin.html":"index.html";
