@@ -55,3 +55,7 @@
   .sidebar-top .brand-copy{font-size:11px}
   .home-visual-preview{min-height:560px}
 }
+
+.account-switch{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0 0!important;color:var(--muted);font-size:12px}
+.account-switch button{border:0;background:none;color:var(--gold);font:700 12px 'DM Sans',sans-serif;cursor:pointer;padding:4px}
+.account-switch button:hover{text-decoration:underline}
