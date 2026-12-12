@@ -28,6 +28,7 @@
   `;
   document.head.append(css);
   const main=document.querySelector("main");if(!main)return;
+  main.querySelectorAll(":scope > section:not(.hero)").forEach(section=>{if(section.querySelector("[data-cms-tile-id],[data-cms-block-id]")||section.querySelector(".gate-card"))section.remove()});
   let grid=document.querySelector("#lore-admin-grid");
   if(!grid){grid=document.createElement("section");grid.id="lore-admin-grid";grid.className="lore-admin-grid";main.append(grid);}
   let articleRoot=document.querySelector("#lore-admin-articles");
