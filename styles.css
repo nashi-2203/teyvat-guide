@@ -67,3 +67,70 @@ main{max-width:1144px;margin:auto;padding:0 28px}.hero{padding:116px 0 94px;max-
   .topbar nav{gap:6px}
   .topbar nav a{font-size:9px}
 }
+
+
+/* Responsive refinement: accessible controls, fluid content, and compact screens */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button,a,select,input[type=checkbox]{-webkit-tap-highlight-color:transparent}
+button,.primary-link,.secondary-action,.next-region-button,.theme-toggle{min-height:40px}
+img,video,iframe{max-width:100%}
+main,section,.feature-tile,.quest-card,.gate-card,.progress-card{min-width:0}
+.hero h1,.section-intro h2,.section-heading h2{overflow-wrap:anywhere}
+.region-tile,.feature-tile{isolation:isolate}
+.region-tile:focus-visible,.feature-tile:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:700px){
+ main{width:100%;padding-inline:clamp(14px,4vw,20px)}
+ .hero{padding-top:clamp(66px,14vw,88px);padding-bottom:58px}
+ .hero h1{font-size:clamp(38px,10vw,58px);letter-spacing:-2px;line-height:1.08}
+ .hero-copy{font-size:14px;line-height:1.75}
+ .status-strip{padding:18px 0;margin-bottom:56px}
+ .status-strip div{gap:9px}
+ .status-strip span{font-size:11px}
+ .region-tile,.region-tile-content{min-height:205px}
+ .region-tile-content{padding:19px}
+ .section-intro{margin-bottom:22px}
+ .region-hub,.feature-section,.journey-section{padding-bottom:62px}
+ .feature-hub{grid-template-columns:minmax(0,1fr);gap:11px}
+ .feature-tile{padding:15px;gap:12px}
+ .feature-tile-copy strong{font-size:14px}
+ .section-heading{gap:18px}
+ .toolbar{gap:8px;margin-top:22px}
+ .toolbar select{min-height:44px}
+ .gate-card{align-items:flex-start;padding:15px;gap:12px}
+ .quest-card{grid-template-columns:30px minmax(0,1fr);gap:10px}
+ .quest-title{font-size:14px;line-height:1.4}
+ .quest-desc{font-size:12px;line-height:1.6}
+ .quest-check{min-height:34px;font-size:11px}
+ .quest-check input{width:18px;height:18px}
+ .next-region-wrap{text-align:stretch}
+ .next-region-button{width:100%;min-height:46px}
+ .spoiler-dialog-content{padding:23px}
+ footer{padding-inline:18px}
+}
+@media(max-width:420px){
+ .topbar{top:6px;min-height:50px;margin-top:6px}
+ .topbar .brand{font-size:10px;letter-spacing:.7px}
+ .topbar nav{gap:7px}
+ .topbar nav a{font-size:9px}
+ .topbar .theme-toggle{width:30px;height:30px;min-width:30px;flex-basis:30px}
+ .hero h1{font-size:clamp(35px,10.2vw,44px);letter-spacing:-1.7px}
+ .hero-note{font-size:11px;line-height:1.6}
+ .status-strip{gap:13px}
+ .status-strip strong{font-size:10px}
+ .status-strip span{font-size:10px}
+ .region-tile,.region-tile-content{min-height:190px}
+ .region-tile-content{padding:16px}
+ .region-tile h3{font-size:24px}
+ .progress-card{padding:13px}
+ .toolbar select{font-size:11px;padding-inline:8px}
+}
+@media(max-width:350px){
+ .topbar .brand-mark{display:none}
+ .topbar nav{gap:6px}
+ .topbar nav a{font-size:8px}
+ .hero h1{font-size:34px}
+ .quest-card{padding:12px 10px}
+}
+@media(hover:none){
+ .region-tile:hover,.feature-tile:hover{transform:none}
+}
