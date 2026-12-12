@@ -17,6 +17,8 @@ Run these commands from the repository directory. Replace the example values wit
 ```bash
 sudo mkdir -p "/media/RAID 1/AppData/PolarisGuide"
 sudo chown -R northstar:samba "/media/RAID 1/AppData/PolarisGuide"
+cd "/media/RAID 1/AppData/PolarisGuide"
+git clone https://github.com/nashi-2203/teyvat-guide.git .
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
