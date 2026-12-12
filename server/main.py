@@ -136,7 +136,7 @@ def admin_user(user: dict[str, Any] = Depends(current_user)) -> dict[str, Any]:
 
 class Credentials(BaseModel):
     username: str = Field(min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_.-]+$")
-    password: str = Field(min_length=10, max_length=200)
+    password: str = Field(min_length=1, max_length=200)
 
 
 class ContentInput(BaseModel):
@@ -175,8 +175,6 @@ def health() -> dict[str, Any]:
 @app.post("/api/auth/register")
 def register(data: Credentials) -> dict[str, Any]:
     username = data.username.strip()
-    if len(data.password) < 10:
-        raise HTTPException(status_code=422, detail="Password must contain at least 10 characters.")
     try:
         with db() as conn:
             cur = conn.execute(
@@ -318,8 +316,6 @@ def frontend(asset_path: str):
 
 
 def create_admin(username: str, password: str) -> None:
-    if len(password) < 14:
-        raise SystemExit("Admin password must be at least 14 characters.")
     init_db()
     with db() as conn:
         existing = conn.execute("SELECT id FROM users WHERE username=? COLLATE NOCASE", (username,)).fetchone()
@@ -339,7 +335,7 @@ if __name__ == "__main__":
     parser.add_argument("--username", required=True)
     parser.add_argument("--password", help="Optional; if omitted, prompt securely.")
     args = parser.parse_args()
-    password = args.password or getpass.getpass("New admin password (14+ characters): ")
+    password = args.password or getpass.getpass("New admin password: ")
     if not args.password:
         confirm = getpass.getpass("Confirm admin password: ")
         if password != confirm:
