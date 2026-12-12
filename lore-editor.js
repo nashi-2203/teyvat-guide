@@ -73,7 +73,7 @@
     data=read();grid.replaceChildren();articleRoot.replaceChildren();
     const tiles=data.tiles.filter(t=>(t.parentId==="lore"||t.destination==="lore")&&t.visible!==false);
     tiles.forEach(t=>{
-      const card=document.createElement("a");card.className="lore-admin-card";card.href="page.html?tile="+encodeURIComponent(t.id)+"&cmsEditor=1";card.style.backgroundImage=t.image?"linear-gradient(0deg,#06122255,#06122255),url("+JSON.stringify(t.image)+")":"";
+      const card=document.createElement("a");card.className="lore-admin-card";card.href="page.html?tile="+encodeURIComponent(t.id)+"&cmsEditor=1";if(t.image&&window.PolarisMedia)window.PolarisMedia.resolve(t.image).then(url=>{card.style.backgroundImage=url?"linear-gradient(0deg,#06122255,#06122255),url("+JSON.stringify(url)+")":"";});else card.style.backgroundImage=t.image?"linear-gradient(0deg,#06122255,#06122255),url("+JSON.stringify(t.image)+")":"";
       const name=document.createElement("strong");name.textContent=t.name;const desc=document.createElement("p");desc.textContent=t.description||"";card.append(name,desc);
       const controls=document.createElement("span");controls.className="lore-admin-card-tools";
       const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=e=>{e.preventDefault();e.stopPropagation();editTile(t)};
